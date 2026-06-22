@@ -3,7 +3,7 @@ from typing import List
 
 
 class Settings(BaseSettings):
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:password@localhost:5432/parkir_yogyakarta"
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:admin123@localhost:5433/parkir_yogyakarta"
     APP_NAME: str = "Sistem Informasi Parkir Publik Yogyakarta"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = True

@@ -1,4 +1,10 @@
-function Sidebar({ filters, setFilters }) {
+/**
+ * Sidebar.jsx
+ *
+ * Props tambahan untuk CRUD:
+ *   onTambah : () => void  — membuka form tambah lokasi baru
+ */
+function Sidebar({ filters, setFilters, onTambah }) {
   const jenisOptions = ['Mobil', 'Motor', 'Disabilitas']
 
   const toggleJenis = (jenis) => {
@@ -24,6 +30,18 @@ function Sidebar({ filters, setFilters }) {
       </div>
 
       <div className="p-4 flex flex-col gap-4 overflow-y-auto flex-1">
+
+        {/* Tombol Tambah Parkir */}
+        {onTambah && (
+          <button
+            onClick={onTambah}
+            className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm"
+          >
+            <span className="text-base leading-none">➕</span>
+            Tambah Lokasi Parkir
+          </button>
+        )}
+
         {/* Filter Jenis Kendaraan */}
         <div>
           <h2 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">
@@ -78,7 +96,7 @@ function Sidebar({ filters, setFilters }) {
           </div>
         </div>
 
-        {/* Legend */}
+        {/* Legenda */}
         <div>
           <h2 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">
             Legenda Marker

@@ -2,7 +2,6 @@ import { Marker } from 'react-leaflet'
 import L from 'leaflet'
 import PopupInfo from './PopupInfo'
 
-// Ikon warna berbeda per jenis kendaraan
 const createIcon = (color) => L.divIcon({
   className: '',
   html: `<div style="
@@ -16,29 +15,30 @@ const createIcon = (color) => L.divIcon({
 })
 
 const ICONS = {
-  mobil:      createIcon('#3B82F6'),   // biru
-  motor:      createIcon('#10B981'),   // hijau
-  disabilitas: createIcon('#F59E0B'),  // kuning
-  default:    createIcon('#6B7280'),   // abu
+  mobil:       createIcon('#3B82F6'),
+  motor:       createIcon('#10B981'),
+  disabilitas: createIcon('#F59E0B'),
+  default:     createIcon('#6B7280'),
 }
 
 function getIcon(jenis) {
   if (!jenis) return ICONS.default
   const j = jenis.toLowerCase()
-  if (j.includes('mobil')) return ICONS.mobil
-  if (j.includes('motor')) return ICONS.motor
+  if (j.includes('mobil'))      return ICONS.mobil
+  if (j.includes('motor'))      return ICONS.motor
   if (j.includes('disabilitas')) return ICONS.disabilitas
   return ICONS.default
 }
 
-function ParkingMarker({ feature }) {
+// Tambah props onEdit dan onDelete, teruskan ke PopupInfo
+function ParkingMarker({ feature, onEdit, onDelete }) {
   const { geometry, properties } = feature
   const [lng, lat] = geometry.coordinates
   const icon = getIcon(properties.jenis_kendaraan)
 
   return (
     <Marker position={[lat, lng]} icon={icon}>
-      <PopupInfo properties={properties} />
+      <PopupInfo properties={properties} onEdit={onEdit} onDelete={onDelete} />
     </Marker>
   )
 }
