@@ -1,6 +1,5 @@
 # Virtual Environment
 venv/
-venv311/
 
 # Python Cache
 __pycache__/
@@ -8,6 +7,12 @@ __pycache__/
 
 # Environment Variables
 .env
+
+# Frontend Dependencies
+node_modules/
+
+# Vite Cache
+.vite/
 
 # Python Installer
 *.exe
